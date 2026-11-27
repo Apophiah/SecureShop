@@ -1,0 +1,51 @@
+<%- include('partials/header') %>
+<h1>My account</h1>
+<div class="two-col">
+  <section class="card">
+    <h2>Profile</h2>
+    <dl class="details">
+      <dt>Email</dt><dd><%= user.email %></dd>
+      <dt>Account type</dt><dd><%= user.role %></dd>
+      <dt>Member since</dt><dd><%= formatDate(user.created_at) %></dd>
+    </dl>
+    <%- include('partials/errors', { errors: nameErrors }) %>
+    <form method="post" action="/account/profile" class="form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="name">Full name</label>
+      <input id="name" name="name" value="<%= user.name %>" maxlength="80" required>
+      <button type="submit" class="secondary">Update name</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Change password</h2>
+    <%- include('partials/errors', { errors }) %>
+    <form method="post" action="/account/password" class="form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="current">Current password</label>
+      <input id="current" type="password" name="current" maxlength="200" autocomplete="current-password" required>
+      <label for="password">New password</label>
+      <input id="password" type="password" name="password" minlength="10" maxlength="72" autocomplete="new-password" required>
+      <p class="help">At least 10 characters with letters and numbers. Changing your password logs out your other devices.</p>
+      <label for="confirm">Confirm new password</label>
+      <input id="confirm" type="password" name="confirm" minlength="10" maxlength="72" autocomplete="new-password" required>
+      <button type="submit">Change password</button>
+    </form>
+  </section>
+</div>
+<% if (user.role === 'customer') { %>
+<section class="card narrow-wide">
+  <h2>Delete account</h2>
+  <p>This removes your name, email and delivery addresses from SecureShop and logs you out on every device. It cannot be undone.</p>
+  <p class="help">Unpaid orders are cancelled. Orders that are paid or on their way must be delivered or cancelled first. Order amounts are kept as financial records, without your personal details.</p>
+  <%- include('partials/errors', { errors: deleteErrors }) %>
+  <form method="post" action="/account/delete" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="delete-current">Your password</label>
+    <input id="delete-current" type="password" name="current" maxlength="200" autocomplete="current-password" required>
+    <button type="submit" class="danger-button">Delete my account</button>
+  </form>
+</section>
+<% } else if (deleteErrors.length) { %>
+<%- include('partials/errors', { errors: deleteErrors }) %>
+<% } %>
+<%- include('partials/footer') %>

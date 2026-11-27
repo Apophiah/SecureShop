@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<section class="card narrow-wide">
+  <h1>Save your recovery codes</h1>
+  <div class="alert alert-success" role="status">Two-factor authentication is now on for your account.</div>
+  <p>If you lose your phone, each of these codes lets you log in <strong>once</strong> instead of an app code.
+     <strong>They are shown only now.</strong> Print them or store them in a password manager, away from your phone.</p>
+  <ul class="recovery-codes">
+    <% codes.forEach(function (c) { %><li><code><%= c %></code></li><% }) %>
+  </ul>
+  <p><a class="button" href="/admin">I have saved my codes, continue</a></p>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<section class="card narrow">
+  <h1>Choose a new password</h1>
+  <%- include('partials/errors', { errors }) %>
+  <form method="post" action="/reset-password/<%= token %>" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="password">New password</label>
+    <input id="password" type="password" name="password" minlength="10" maxlength="72" autocomplete="new-password" required>
+    <p class="help">At least 10 characters with letters and numbers.</p>
+    <label for="confirm">Confirm new password</label>
+    <input id="confirm" type="password" name="confirm" minlength="10" maxlength="72" autocomplete="new-password" required>
+    <button type="submit">Save new password</button>
+  </form>
+</section>
+<%- include('partials/footer') %>

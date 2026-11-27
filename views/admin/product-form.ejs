@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+<h1><%= title %></h1>
+<%- include('nav') %>
+<section class="card narrow-wide">
+  <%- include('../partials/errors', { errors }) %>
+  <form method="post" action="<%= product.id ? '/admin/products/' + product.id + '/edit' : '/admin/products/new' %>" enctype="multipart/form-data" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="name">Name</label>
+    <input id="name" name="name" value="<%= product.name || '' %>" maxlength="100" required>
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="4" maxlength="2000"><%= product.description || '' %></textarea>
+    <div class="row">
+      <div>
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <% categories.forEach(function (c) { %>
+            <option value="<%= c.slug %>" <%= (product.category || 'accessories') === c.slug ? 'selected' : '' %>><%= c.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div>
+        <label for="brand">Brand</label>
+        <input id="brand" name="brand" value="<%= product.brand || '' %>" maxlength="40">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="price">Price (<%= locals.currency || 'RWF' %>, whole number)</label>
+        <input id="price" type="number" name="price" value="<%= product.price ?? '' %>" min="0" max="100000000" step="1" required>
+      </div>
+      <div>
+        <label for="old_price">Original price (optional, shown crossed out as a discount)</label>
+        <input id="old_price" type="number" name="old_price" value="<%= product.old_price ?? '' %>" min="0" max="100000000" step="1">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="stock">Stock</label>
+        <input id="stock" type="number" name="stock" value="<%= product.stock ?? '' %>" min="0" max="100000" step="1" required>
+      </div>
+      <div class="check-field">
+        <label class="checkbox"><input type="checkbox" name="featured" value="1" <%= product.featured ? 'checked' : '' %>> Featured on the home page</label>
+      </div>
+    </div>
+    <label for="image">Image (PNG, JPEG or WebP, max 2 MB)</label>
+    <% if (product.image) { %><img class="thumb" src="/images/<%= product.image %>" alt="Current image"><% } %>
+    <input id="image" type="file" name="image" accept="image/png,image/jpeg,image/webp">
+    <div class="actions"><a href="/admin/products" class="button secondary">Cancel</a><button type="submit">Save product</button></div>
+  </form>
+</section>
+<%- include('../partials/footer') %>

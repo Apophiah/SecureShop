@@ -1,0 +1,53 @@
+</main>
+
+<section class="trust-strip">
+  <div class="wrap trust-grid">
+    <div class="trust-item reveal"><span class="trust-icon"><svg class="icon drive"><use href="#i-truck"/></svg></span><div><strong>Fast delivery</strong><span>1–2 days in Kigali, 3–5 days countrywide</span></div></div>
+    <div class="trust-item reveal"><span class="trust-icon"><svg class="icon pulse"><use href="#i-shield"/></svg></span><div><strong>Secure payments</strong><span>Encrypted checkout, no card data stored</span></div></div>
+    <div class="trust-item reveal"><span class="trust-icon"><svg class="icon spin-slow"><use href="#i-refresh"/></svg></span><div><strong>Easy returns</strong><span>7 days to change your mind</span></div></div>
+    <div class="trust-item reveal"><span class="trust-icon"><svg class="icon wiggle"><use href="#i-support"/></svg></span><div><strong>Real support</strong><span>Mon–Sat, 8:00–20:00</span></div></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <a href="#top" class="back-top-bar">Back to top</a>
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span><span class="brand-text">Secure<b>Shop</b></span></a>
+      <p>Everyday tech from trusted brands, with security built into every step, from sign-up to payment.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="/?deals=1">Today's deals</a></li>
+        <li><a href="/?sort=newest">New arrivals</a></li>
+        <% categories.slice(0, 4).forEach(function (c) { %><li><a href="/?cat=<%= c.slug %>"><%= c.name %></a></li><% }) %>
+      </ul>
+    </div>
+    <div>
+      <h4>Your account</h4>
+      <ul>
+        <li><a href="/account">Account settings</a></li>
+        <li><a href="/orders">Orders &amp; returns</a></li>
+        <li><a href="/wishlist">Wishlist</a></li>
+        <li><a href="/cart">Cart</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Security</h4>
+      <ul class="footer-checks">
+        <li><svg class="icon"><use href="#i-check"/></svg> HTTPS everywhere (HSTS)</li>
+        <li><svg class="icon"><use href="#i-check"/></svg> Passwords hashed with bcrypt</li>
+        <li><svg class="icon"><use href="#i-check"/></svg> 2FA for administrators</li>
+        <li><svg class="icon"><use href="#i-check"/></svg> Tamper-evident audit log</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    SecureShop · student project demonstrating a secure SDLC · payments run in sandbox mode only, no real card data is processed.
+    <span class="muted">Product photos: Unsplash.</span>
+  </div>
+</footer>
+<a href="#top" class="to-top" aria-label="Back to top" data-to-top><svg class="icon"><use href="#i-up"/></svg></a>
+</body>
+</html>

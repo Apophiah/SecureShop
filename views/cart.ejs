@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+<h1>Your cart</h1>
+<% if (!lines.length) { %>
+  <div class="card center empty-state"><svg class="icon big float"><use href="#i-cart"/></svg><p>Your cart is empty.</p><p><a class="button" href="/">Continue shopping</a></p></div>
+<% } else { %>
+<% var freeFrom = 50000; var left = Math.max(0, freeFrom - total); %>
+<div class="card free-ship">
+  <% if (left === 0) { %>
+    <strong class="stock"><svg class="icon drive"><use href="#i-truck"/></svg> Your order qualifies for free delivery in Kigali!</strong>
+  <% } else { %>
+    <span><svg class="icon drive"><use href="#i-truck"/></svg> Add <strong><%= formatMoney(left) %></strong> more for free delivery in Kigali.</span>
+  <% } %>
+  <progress max="<%= freeFrom %>" value="<%= Math.min(total, freeFrom) %>"></progress>
+</div>
+<div class="card">
+  <table class="table">
+    <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th class="num">Total</th></tr></thead>
+    <tbody>
+    <% lines.forEach(function (l) { %>
+      <tr>
+        <td><a class="cart-item" href="/products/<%= l.id %>"><img src="<%= l.image ? '/images/' + l.image : '/img/placeholder.svg' %>" alt=""><span><%= l.name %></span></a></td>
+        <td><%= formatMoney(l.price) %></td>
+        <td>
+          <form method="post" action="/cart/update" class="qty-form">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="product_id" value="<%= l.id %>">
+            <label class="sr-only" for="qty-<%= l.id %>">Quantity for <%= l.name %></label>
+            <input id="qty-<%= l.id %>" type="number" name="quantity" value="<%= l.quantity %>" min="0" max="<%= Math.min(l.stock, 20) %>">
+            <button type="submit" class="secondary small">Update</button>
+          </form>
+          <form method="post" action="/cart/update" class="qty-form">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="product_id" value="<%= l.id %>">
+            <input type="hidden" name="quantity" value="0">
+            <button type="submit" class="link-button danger">Remove</button>
+          </form>
+        </td>
+        <td class="num"><%= formatMoney(l.lineTotal) %></td>
+      </tr>
+    <% }) %>
+    </tbody>
+    <tfoot><tr><th colspan="3">Total</th><th class="num"><%= formatMoney(total) %></th></tr></tfoot>
+  </table>
+  <div class="actions"><a href="/" class="button secondary">Continue shopping</a><a href="/checkout" class="button">Go to checkout</a></div>
+</div>
+<% } %>
+<%- include('partials/footer') %>

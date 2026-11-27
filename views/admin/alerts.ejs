@@ -1,0 +1,15 @@
+<section class="card" aria-labelledby="alerts-heading">
+  <h2 id="alerts-heading">Security alerts</h2>
+  <% if (!alerts.length) { %>
+    <p class="muted">No security alerts. Nothing unusual in the audit log right now.</p>
+  <% } else { %>
+    <ul class="alert-list">
+    <% alerts.forEach(function (a) { %>
+      <li class="security-alert security-alert-<%= a.level %>">
+        <strong><%= a.level === 'critical' ? 'Critical' : 'Warning' %>:</strong> <%= a.title %>
+        <span class="help">Last seen <%= formatDate(a.last) %>. <%= a.detail %></span>
+      </li>
+    <% }) %>
+    </ul>
+  <% } %>
+</section>

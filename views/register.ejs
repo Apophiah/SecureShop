@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<section class="card narrow">
+  <h1>Create an account</h1>
+  <%- include('partials/errors', { errors }) %>
+  <form method="post" action="/register" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="name">Full name</label>
+    <input id="name" name="name" value="<%= values.name || '' %>" maxlength="80" autocomplete="name" required>
+    <label for="email">Email</label>
+    <input id="email" type="email" name="email" value="<%= values.email || '' %>" maxlength="254" autocomplete="email" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" name="password" minlength="10" maxlength="72" autocomplete="new-password" required aria-describedby="pw-help">
+    <p id="pw-help" class="help">At least 10 characters with letters and numbers. Avoid common passwords. A short sentence works well, e.g. “green mango bus 42”.</p>
+    <label for="confirm">Confirm password</label>
+    <input id="confirm" type="password" name="confirm" minlength="10" maxlength="72" autocomplete="new-password" required>
+    <button type="submit">Create account</button>
+  </form>
+  <p class="help">We will email you a link to confirm your address before the account is created.</p>
+  <p class="muted">Already have an account? <a href="/login">Log in</a></p>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+<p><a href="/admin/orders">← All orders</a></p>
+<h1>Order #<%= order.id %> <span class="status status-<%= order.status %>"><%= statusLabel(order.status) %></span></h1>
+<div class="two-col">
+  <section class="card">
+    <h2>Items</h2>
+    <table class="table compact">
+      <tbody>
+      <% items.forEach(function (i) { %>
+        <tr><td><%= i.quantity %> × <%= i.name %> <span class="muted">@ <%= formatMoney(i.unit_price) %></span></td><td class="num"><%= formatMoney(i.unit_price * i.quantity) %></td></tr>
+      <% }) %>
+      </tbody>
+      <tfoot><tr><th>Total</th><th class="num"><%= formatMoney(order.total) %></th></tr></tfoot>
+    </table>
+  </section>
+  <section class="card">
+    <h2>Customer and delivery</h2>
+    <dl class="details">
+      <dt>Customer</dt><dd><%= order.customer_name %> (<%= order.email %>)</dd>
+      <dt>Recipient</dt><dd><%= order.shipping_name %></dd>
+      <dt>Address</dt><dd class="pre"><%= order.shipping_address %></dd>
+      <dt>Payment ref.</dt><dd><code><%= order.payment_ref %></code></dd>
+      <dt>Placed</dt><dd><%= formatDate(order.created_at) %></dd>
+    </dl>
+    <% if (next.length) { %>
+    <form method="post" action="/admin/orders/<%= order.id %>/status" class="form inline-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="status">Change status</label>
+      <select id="status" name="status">
+        <% next.forEach(function (s) { %><option value="<%= s %>"><%= statusLabel(s) %></option><% }) %>
+      </select>
+      <button type="submit">Update</button>
+    </form>
+    <% } else { %>
+      <p class="muted">This order is in a final state and cannot be changed.</p>
+    <% } %>
+  </section>
+</div>
+<%- include('../partials/footer') %>

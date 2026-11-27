@@ -1,0 +1,40 @@
+<% var saved = wishlist.includes(p.id); var canBuy = currentUser && currentUser.role === 'customer'; %>
+<article class="product-card reveal">
+  <div class="product-media">
+    <a href="/products/<%= p.id %>" class="product-image" tabindex="-1">
+      <img src="<%= p.image ? '/images/' + p.image : '/img/placeholder.svg' %>" alt="<%= p.name %>" loading="lazy">
+    </a>
+    <div class="card-badges">
+      <% if (p.discount > 0) { %><span class="badge-sale">-<%= p.discount %>%</span><% } %>
+      <% if (Date.now() - p.created_at < 7 * 24 * 3600 * 1000) { %><span class="badge-new">New</span><% } %>
+      <% if (p.stock > 0 && p.stock <= 5) { %><span class="badge-low">Only <%= p.stock %> left</span><% } %>
+    </div>
+    <form method="post" action="/wishlist/toggle" class="wish-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="product_id" value="<%= p.id %>">
+      <input type="hidden" name="return_to" value="<%= currentUrl %>">
+      <button type="submit" class="wish-btn <%= saved ? 'saved' : '' %>" aria-label="<%= saved ? 'Remove from wishlist' : 'Save to wishlist' %>" aria-pressed="<%= saved %>"><svg class="icon"><use href="#i-heart"/></svg></button>
+    </form>
+  </div>
+  <div class="product-body">
+    <p class="product-meta"><%= p.brand || categoryName(p.category) %></p>
+    <h3><a href="/products/<%= p.id %>"><%= p.name %></a></h3>
+    <div class="rating-line"><%- include('stars', { rating: p.rating }) %><span class="muted small-text"><%= p.reviews ? '(' + p.reviews + ')' : '' %></span></div>
+    <div class="price-line">
+      <span class="price"><%= formatMoney(p.price) %></span>
+      <% if (p.old_price && p.old_price > p.price) { %><s class="old-price"><%= formatMoney(p.old_price) %></s><% } %>
+    </div>
+    <% if (!p.stock) { %>
+      <p class="stock out">Out of stock</p>
+    <% } else if (canBuy) { %>
+      <form method="post" action="/cart/add" class="quick-add">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="product_id" value="<%= p.id %>">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="add-btn"><svg class="icon"><use href="#i-cart"/></svg> Add to cart</button>
+      </form>
+    <% } else { %>
+      <a class="add-btn ghost" href="/products/<%= p.id %>"><svg class="icon"><use href="#i-eye"/></svg> View details</a>
+    <% } %>
+  </div>
+</article>

@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<section class="card narrow">
+  <h1>Confirm your account</h1>
+  <p>Create a SecureShop account for <strong><%= email %></strong>?</p>
+  <form method="post" action="/confirm-email/<%= token %>" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button type="submit">Confirm and create account</button>
+  </form>
+  <p class="help">If you did not sign up, close this page and no account will be created.</p>
+</section>
+<%- include('partials/footer') %>

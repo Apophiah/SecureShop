@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+<p><a href="/orders">← All my orders</a></p>
+<h1>Order #<%= order.id %> <span class="status status-<%= order.status %>"><%= statusLabel(order.status) %></span></h1>
+<div class="two-col">
+  <section class="card">
+    <h2>Items</h2>
+    <table class="table compact">
+      <tbody>
+      <% items.forEach(function (i) { %>
+        <tr><td><%= i.quantity %> × <%= i.name %></td><td class="num"><%= formatMoney(i.unit_price * i.quantity) %></td></tr>
+      <% }) %>
+      </tbody>
+      <tfoot><tr><th>Total</th><th class="num"><%= formatMoney(order.total) %></th></tr></tfoot>
+    </table>
+  </section>
+  <section class="card">
+    <h2>Delivery</h2>
+    <dl class="details">
+      <dt>Recipient</dt><dd><%= order.shipping_name %></dd>
+      <dt>Address</dt><dd class="pre"><%= order.shipping_address %></dd>
+      <dt>Placed</dt><dd><%= formatDate(order.created_at) %></dd>
+      <dt>Last update</dt><dd><%= formatDate(order.updated_at) %></dd>
+    </dl>
+    <% if (order.status === 'pending_payment' || order.status === 'payment_failed') { %>
+      <form method="post" action="/orders/<%= order.id %>/pay">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button type="submit">Pay now</button>
+      </form>
+    <% } %>
+  </section>
+</div>
+<%- include('partials/footer') %>

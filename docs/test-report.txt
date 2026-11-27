@@ -1,0 +1,110 @@
+﻿SecureShop automated security test report
+Generated: 2026-11-27 07:55 UTC with Node v24.22.1
+
+▶ SR-01 / SR-02 Passwords
+  ✔ SR-01: passwords are stored as salted bcrypt hashes, never in plain text (245.0218ms)
+  ✔ SR-02: weak, short and common passwords are rejected (74.3289ms)
+✔ SR-01 / SR-02 Passwords (1006.731ms)
+▶ SR-03 Brute-force protection
+  ✔ locks the account after 5 failed logins, even with the right password afterwards (846.22ms)
+  ✔ rate-limits repeated login attempts from one IP address (HTTP 429) (2253.1435ms)
+  ✔ gives the same message for an unknown email and a wrong password (no account enumeration) (747.605ms)
+✔ SR-03 Brute-force protection (3848.0828ms)
+▶ SR-04 HTTPS and security headers
+  ✔ redirects plain HTTP to HTTPS (6.7832ms)
+  ✔ sends HSTS, CSP, nosniff and anti-framing headers (36.784ms)
+✔ SR-04 HTTPS and security headers (44.2416ms)
+▶ SR-05 Session security
+  ✔ session cookie is Secure, HttpOnly and SameSite=Strict, with an expiry (6.4139ms)
+  ✔ a new session id is issued at login (prevents session fixation) (139.188ms)
+  ✔ logout destroys the session (145.1647ms)
+✔ SR-05 Session security (291.5285ms)
+▶ SR-06 / SR-07 / SR-08 Access control
+  ✔ visitors are sent to the login page for private pages (12.6182ms)
+  ✔ SR-07: a customer cannot open another customer's order by changing the id in the URL (317.1851ms)
+  ✔ SR-08: a customer cannot open the admin panel (175.3788ms)
+  ✔ SR-08: an administrator can open the admin panel (157.7562ms)
+  ✔ admins never see password hashes (181.6447ms)
+✔ SR-06 / SR-07 / SR-08 Access control (845.3392ms)
+▶ SR-09 / SR-10 Injection
+  ✔ SQL injection in the login form does not log in or show a database error (1690.6173ms)
+  ✔ SQL injection in search is treated as plain text (17.0015ms)
+  ✔ SR-09: invalid input is rejected by the server (e.g. bad quantity, bad id) (165.4437ms)
+✔ SR-09 / SR-10 Injection (1873.8642ms)
+▶ SR-11 Cross-site scripting (XSS)
+  ✔ script tags typed into fields are shown as text, not executed (177.7257ms)
+✔ SR-11 Cross-site scripting (XSS) (178.157ms)
+▶ SR-12 CSRF protection
+  ✔ a form submitted without the CSRF token is rejected (160.4733ms)
+  ✔ a file upload without the CSRF token is rejected (252.8171ms)
+✔ SR-12 CSRF protection (413.7757ms)
+▶ SR-13 Server-side prices
+  ✔ a price sent by the browser is ignored; the total comes from the database (193.2337ms)
+✔ SR-13 Server-side prices (193.6105ms)
+▶ SR-14 Payments
+  ✔ a successful sandbox payment marks the order paid and no card number is stored or logged (282.3036ms)
+  ✔ a declined payment never confirms the order (fail-safe default) (279.4193ms)
+  ✔ a forged "payment succeeded" response is rejected (160.1691ms)
+✔ SR-14 Payments (723.5688ms)
+▶ SR-15 Generic error messages
+  ✔ error pages show no stack traces or technical details (17.1594ms)
+✔ SR-15 Generic error messages (17.5085ms)
+▶ SR-16 Audit log
+  ✔ records security events and the hash chain verifies (162.07ms)
+  ✔ audit entries cannot be changed or deleted (1.3114ms)
+✔ SR-16 Audit log (163.6796ms)
+▶ SR-17 File uploads
+  ✔ rejects a script disguised as an image and accepts a real PNG (199.1261ms)
+  ✔ rejects files over the size limit (205.0081ms)
+  ✔ image route refuses path traversal (18.2089ms)
+✔ SR-17 File uploads (422.9973ms)
+▶ SR-19 Secrets
+  ✔ the app refuses to start without strong secrets (1.8401ms)
+  ✔ no secrets are hard-coded in the source code (6.2182ms)
+✔ SR-19 Secrets (8.4814ms)
+▶ Password reset and change
+  ✔ reset link is single-use and changing the password ends other sessions (554.2148ms)
+  ✔ unknown email gets the same reset response (no enumeration) (13.5798ms)
+✔ Password reset and change (568.2327ms)
+▶ Functional flow
+  ✔ admin can move a paid order to shipped and delivered, but not backwards (349.2654ms)
+✔ Functional flow (349.5495ms)
+▶ Registration does not reveal existing accounts
+  ✔ a registered and a new email get exactly the same response, and the existing account is untouched (301.3689ms)
+  ✔ the account is created only when the emailed link is confirmed, and the link works once (312.5967ms)
+✔ Registration does not reveal existing accounts (614.4352ms)
+▶ Audit log privacy
+  ✔ a failed login for an unknown email stores a fingerprint, never the typed text (1545.2346ms)
+  ✔ events about known accounts identify them by user id and carry no email address (1.2995ms)
+✔ Audit log privacy (1546.8912ms)
+▶ Account deletion
+  ✔ the wrong password is refused and nothing changes (409.3782ms)
+  ✔ anonymises personal data, ends every session, and keeps the audit log intact (1330.6297ms)
+  ✔ administrators, and customers with orders still on their way, cannot delete their account (593.1253ms)
+✔ Account deletion (2333.6819ms)
+▶ SR-05 Session timeout message
+  ✔ after the idle timeout the user is told their session expired, once (143.7744ms)
+  ✔ a normal logout does not say the session expired (244.1497ms)
+✔ SR-05 Session timeout message (388.3426ms)
+▶ Two-factor authentication for administrators (ADR-15)
+  ✔ TOTP codes match the RFC 6238 test vectors (1.04ms)
+  ✔ a correct admin password alone does not open the admin area (136.8085ms)
+  ✔ a wrong code is refused and audited; the right code logs in; a used code cannot be replayed (323.324ms)
+  ✔ a new admin must set up 2FA first; the secret is stored encrypted and recovery codes hashed (622.3763ms)
+  ✔ wrong codes count towards the account lockout (316.1046ms)
+  ✔ customers are not asked for a second factor (132.5766ms)
+✔ Two-factor authentication for administrators (ADR-15) (1533.1891ms)
+▶ Security alerts (OWASP A09:2025)
+  ✔ admin pages show alerts for repeated failed logins and lockouts, and none before (1681.4475ms)
+✔ Security alerts (OWASP A09:2025) (1682.5752ms)
+ℹ tests 52
+ℹ suites 22
+ℹ pass 52
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21381.2695
+ 
+--- npm audit (production dependencies) --- 
+found 0 vulnerabilities

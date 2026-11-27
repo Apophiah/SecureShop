@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<div class="section-head"><h1><svg class="icon heart-title"><use href="#i-heart"/></svg> Your wishlist</h1>
+  <span class="muted"><%= products.length %> item<%= products.length === 1 ? '' : 's' %></span></div>
+<% if (!products.length) { %>
+  <div class="card center empty-state">
+    <svg class="icon big float"><use href="#i-heart"/></svg>
+    <p>Your wishlist is empty. Tap the heart on any product to save it for later.</p>
+    <a class="button" href="/">Start shopping</a>
+  </div>
+<% } else { %>
+  <% if (!currentUser) { %><p class="alert alert-info">Your wishlist is kept for this browser session. <a href="/login">Log in</a> to buy.</p><% } %>
+  <div class="grid">
+    <% products.forEach(function (p) { %><%- include('partials/product-card', { p: p }) %><% }) %>
+  </div>
+<% } %>
+<%- include('partials/footer') %>

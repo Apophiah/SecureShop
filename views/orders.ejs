@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<h1>My orders</h1>
+<% if (!orders.length) { %>
+  <div class="card center"><p>You have not placed any orders yet.</p><p><a class="button" href="/">Start shopping</a></p></div>
+<% } else { %>
+<div class="card">
+  <table class="table">
+    <thead><tr><th>Order</th><th>Date</th><th>Status</th><th class="num">Total</th></tr></thead>
+    <tbody>
+    <% orders.forEach(function (o) { %>
+      <tr>
+        <td><a href="/orders/<%= o.id %>">#<%= o.id %></a></td>
+        <td><%= formatDate(o.created_at) %></td>
+        <td><span class="status status-<%= o.status %>"><%= statusLabel(o.status) %></span></td>
+        <td class="num"><%= formatMoney(o.total) %></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+<%- include('partials/footer') %>

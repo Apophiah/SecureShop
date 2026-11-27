@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<h1>Admin dashboard</h1>
+<%- include('nav') %>
+<div class="stats">
+  <div class="stat card"><span class="stat-label">Active products</span><span class="stat-value"><%= stats.products %></span></div>
+  <div class="stat card"><span class="stat-label">Orders</span><span class="stat-value"><%= stats.orders %></span></div>
+  <div class="stat card"><span class="stat-label">Paid, waiting to ship</span><span class="stat-value"><%= stats.toShip %></span></div>
+  <div class="stat card"><span class="stat-label">Customers</span><span class="stat-value"><%= stats.customers %></span></div>
+  <div class="stat card"><span class="stat-label">Revenue (paid orders)</span><span class="stat-value"><%= formatMoney(stats.revenue) %></span></div>
+</div>
+<%- include('alerts') %>
+<section class="card">
+  <h2>Security reminders</h2>
+  <ul>
+    <li>Never share your admin password; log out on shared computers.</li>
+    <li>Check the <a href="/admin/audit">audit log</a> for repeated failed logins or access-denied events.</li>
+    <li>Product images must be PNG, JPEG or WebP and under 2 MB.</li>
+  </ul>
+</section>
+<%- include('../partials/footer') %>

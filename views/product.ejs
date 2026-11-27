@@ -1,0 +1,144 @@
+<%- include('partials/header') %>
+<% var saved = wishlist.includes(product.id); var totalReviews = reviews.length; %>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a> <svg class="icon"><use href="#i-right"/></svg>
+  <a href="/?cat=<%= product.category %>"><%= categoryName(product.category) %></a> <svg class="icon"><use href="#i-right"/></svg>
+  <span><%= product.name %></span>
+</nav>
+
+<section class="product-detail">
+  <div class="gallery">
+    <div class="zoom-frame" data-zoom>
+      <img src="<%= product.image ? '/images/' + product.image : '/img/placeholder.svg' %>" alt="<%= product.name %>">
+      <% if (product.discount > 0) { %><span class="badge-sale big">-<%= product.discount %>%</span><% } %>
+    </div>
+    <p class="muted small-text center">Hover over the image to zoom</p>
+  </div>
+
+  <div class="buy-info">
+    <% if (product.brand) { %><a class="brand-link" href="/?q=<%= encodeURIComponent(product.brand) %>">Visit the <%= product.brand %> store</a><% } %>
+    <h1><%= product.name %></h1>
+    <a href="#reviews" class="rating-line big"><%- include('partials/stars', { rating: product.rating }) %>
+      <span><%= product.reviews ? product.rating.toFixed(1) + ' · ' + product.reviews + ' review' + (product.reviews === 1 ? '' : 's') : 'No reviews yet' %></span></a>
+    <hr>
+    <div class="price-block">
+      <% if (product.discount > 0) { %><span class="save-pill">Save <%= product.discount %>%</span><% } %>
+      <span class="price large"><%= formatMoney(product.price) %></span>
+      <% if (product.old_price && product.old_price > product.price) { %>
+        <span class="muted">List price: <s><%= formatMoney(product.old_price) %></s></span>
+      <% } %>
+    </div>
+    <h2 class="sub-title">About this item</h2>
+    <p class="description"><%= product.description %></p>
+    <ul class="perks">
+      <li><svg class="icon drive"><use href="#i-truck"/></svg> Free delivery in Kigali on orders over RWF 50,000</li>
+      <li><svg class="icon spin-slow"><use href="#i-refresh"/></svg> 7-day returns</li>
+      <li><svg class="icon pulse"><use href="#i-shield"/></svg> 1-year warranty · secure checkout</li>
+    </ul>
+  </div>
+
+  <aside class="buy-box card">
+    <span class="price large"><%= formatMoney(product.price) %></span>
+    <p class="delivery"><svg class="icon drive"><use href="#i-truck"/></svg> Delivery in <strong>1–2 days</strong></p>
+    <p class="stock <%= product.stock ? '' : 'out' %>">
+      <%= product.stock ? (product.stock <= 5 ? 'Only ' + product.stock + ' left, order soon' : 'In stock') : 'Out of stock' %>
+    </p>
+    <% if (product.stock && (!currentUser || currentUser.role === 'customer')) { %>
+      <% if (currentUser) { %>
+      <form method="post" action="/cart/add" class="add-to-cart">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="product_id" value="<%= product.id %>">
+        <label for="quantity">Quantity</label>
+        <div class="stepper" data-stepper>
+          <button type="button" class="step" data-step="-1" aria-label="Decrease quantity">−</button>
+          <input id="quantity" type="number" name="quantity" value="1" min="1" max="<%= Math.min(product.stock, 20) %>" required>
+          <button type="button" class="step" data-step="1" aria-label="Increase quantity">+</button>
+        </div>
+        <button type="submit" class="add-btn wide"><svg class="icon"><use href="#i-cart"/></svg> Add to cart</button>
+        <button type="submit" name="buy_now" value="1" class="buy-now wide">Buy now</button>
+      </form>
+      <% } else { %>
+        <p><a class="button wide" href="/login">Log in to buy</a></p>
+        <p class="muted small-text center">New here? <a href="/register">Create an account</a></p>
+      <% } %>
+    <% } %>
+    <% if (!currentUser || currentUser.role === 'customer') { %>
+    <form method="post" action="/wishlist/toggle">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="product_id" value="<%= product.id %>">
+      <input type="hidden" name="return_to" value="/products/<%= product.id %>">
+      <button type="submit" class="button secondary wide wish-wide <%= saved ? 'saved' : '' %>"><svg class="icon"><use href="#i-heart"/></svg> <%= saved ? 'Saved to wishlist' : 'Add to wishlist' %></button>
+    </form>
+    <% } %>
+    <p class="secure-note"><svg class="icon"><use href="#i-lock"/></svg> Secure transaction</p>
+  </aside>
+</section>
+
+<% if (related.length) { %>
+<section class="section">
+  <div class="section-head"><h2>Related products</h2></div>
+  <div class="grid">
+    <% related.forEach(function (p) { %><%- include('partials/product-card', { p: p }) %><% }) %>
+  </div>
+</section>
+<% } %>
+
+<section class="section reviews" id="reviews">
+  <div class="section-head"><h2>Customer reviews</h2></div>
+  <div class="reviews-layout">
+    <div class="card review-summary">
+      <div class="rating-line big"><%- include('partials/stars', { rating: product.rating }) %> <strong><%= product.reviews ? product.rating.toFixed(1) + ' out of 5' : 'No ratings yet' %></strong></div>
+      <p class="muted"><%= totalReviews %> customer review<%= totalReviews === 1 ? '' : 's' %></p>
+      <% for (var s = 5; s >= 1; s--) { var n = breakdown[s] || 0; var pct = totalReviews ? Math.round(100 * n / totalReviews) : 0; %>
+        <div class="bar-row"><span><%= s %> star</span><progress max="100" value="<%= pct %>"><%= pct %>%</progress><span class="muted"><%= pct %>%</span></div>
+      <% } %>
+
+      <% if (currentUser && currentUser.role === 'customer') { %>
+        <form method="post" action="/reviews/<%= product.id %>" class="form review-form">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <h3><%= myReview ? 'Update your review' : 'Review this product' %></h3>
+          <fieldset class="star-input">
+            <legend class="sr-only">Your rating</legend>
+            <% for (var r = 5; r >= 1; r--) { %>
+              <input type="radio" id="rate-<%= r %>" name="rating" value="<%= r %>" <%= (myReview ? myReview.rating : 0) === r ? 'checked' : '' %> required>
+              <label for="rate-<%= r %>" title="<%= r %> star<%= r === 1 ? '' : 's' %>"><svg class="icon"><use href="#i-star"/></svg></label>
+            <% } %>
+          </fieldset>
+          <label for="comment">Your review (optional)</label>
+          <textarea id="comment" name="comment" rows="3" maxlength="1000" placeholder="What did you like or dislike?"><%= myReview ? myReview.comment : '' %></textarea>
+          <button type="submit">Submit review</button>
+        </form>
+      <% } else if (!currentUser) { %>
+        <p class="muted"><a href="/login">Log in</a> to write a review.</p>
+      <% } %>
+    </div>
+
+    <div class="review-list">
+      <% if (!reviews.length) { %>
+        <div class="card center empty-state"><svg class="icon big float"><use href="#i-star"/></svg><p>Be the first to review this product.</p></div>
+      <% } %>
+      <% reviews.forEach(function (r) { %>
+        <article class="review card reveal">
+          <div class="review-head">
+            <span class="avatar" aria-hidden="true"><%= r.author.charAt(0).toUpperCase() %></span>
+            <strong><%= r.author %></strong>
+            <% if (r.verified) { %><span class="verified"><svg class="icon"><use href="#i-check"/></svg> Verified purchase</span><% } %>
+          </div>
+          <%- include('partials/stars', { rating: r.rating }) %>
+          <span class="muted small-text"><%= formatDate(r.created_at) %></span>
+          <% if (r.comment) { %><p class="pre"><%= r.comment %></p><% } %>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<% if (recentlyViewed.length) { %>
+<section class="section">
+  <div class="section-head"><h2>Your browsing history</h2></div>
+  <div class="grid">
+    <% recentlyViewed.forEach(function (p) { %><%- include('partials/product-card', { p: p }) %><% }) %>
+  </div>
+</section>
+<% } %>
+<%- include('partials/footer') %>

@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+<h1>Products</h1>
+<%- include('nav') %>
+<p><a class="button" href="/admin/products/new">Add product</a></p>
+<div class="card">
+  <table class="table">
+    <thead><tr><th></th><th>Name</th><th>Category</th><th class="num">Price</th><th class="num">Stock</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    <% products.forEach(function (p) { %>
+      <tr class="<%= p.active ? '' : 'inactive' %>">
+        <td><img class="mini-thumb" src="<%= p.image ? '/images/' + p.image : '/img/placeholder.svg' %>" alt="" loading="lazy"></td>
+        <td><%= p.name %><% if (p.featured) { %> <span class="status status-paid">featured</span><% } %></td>
+        <td><%= categoryName(p.category) %></td>
+        <td class="num"><%= formatMoney(p.price) %><% if (p.old_price) { %><br><s class="muted"><%= formatMoney(p.old_price) %></s><% } %></td>
+        <td class="num"><%= p.stock %></td>
+        <td><%= p.active ? 'In shop' : 'Removed' %></td>
+        <td class="row-actions">
+          <a href="/admin/products/<%= p.id %>/edit">Edit</a>
+          <form method="post" action="/admin/products/<%= p.id %>/toggle" class="inline">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit" class="link-button <%= p.active ? 'danger' : '' %>" data-confirm="<%= p.active ? 'Remove this product from the shop?' : 'Put this product back in the shop?' %>"><%= p.active ? 'Remove' : 'Restore' %></button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

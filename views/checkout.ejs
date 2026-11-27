@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<h1>Checkout</h1>
+<div class="two-col">
+  <section class="card">
+    <h2>Delivery details</h2>
+    <%- include('partials/errors', { errors }) %>
+    <form method="post" action="/checkout" class="form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="shipping_name">Recipient name</label>
+      <input id="shipping_name" name="shipping_name" value="<%= values.shipping_name || '' %>" maxlength="80" required>
+      <label for="shipping_address">Delivery address</label>
+      <textarea id="shipping_address" name="shipping_address" rows="4" minlength="10" maxlength="300" required><%= values.shipping_address || '' %></textarea>
+      <button type="submit">Continue to secure payment</button>
+      <p class="help">You will be sent to our sandbox payment gateway. SecureShop never sees or stores your card details.</p>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Order summary</h2>
+    <table class="table compact">
+      <tbody>
+      <% lines.forEach(function (l) { %>
+        <tr><td><%= l.quantity %> × <%= l.name %></td><td class="num"><%= formatMoney(l.lineTotal) %></td></tr>
+      <% }) %>
+      </tbody>
+      <tfoot><tr><th>Total</th><th class="num"><%= formatMoney(total) %></th></tr></tfoot>
+    </table>
+    <p class="help">Prices are calculated by the server from the current catalogue.</p>
+  </section>
+</div>
+<%- include('partials/footer') %>

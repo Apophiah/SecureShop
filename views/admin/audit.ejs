@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+<h1>Audit log</h1>
+<%- include('nav') %>
+<% if (integrity.ok) { %>
+  <div class="alert alert-success" role="status">Integrity check passed: all <%= integrity.count %> entries are intact (hash chain verified).</div>
+<% } else { %>
+  <div class="alert alert-error" role="alert">Integrity check FAILED at entry #<%= integrity.brokenAt %>. The log may have been tampered with.</div>
+<% } %>
+<%- include('alerts') %>
+<p class="muted">Most recent 300 events. Entries cannot be edited or deleted.</p>
+<div class="card scroll">
+  <table class="table compact">
+    <thead><tr><th>#</th><th>Time</th><th>Event</th><th>User</th><th>IP</th><th>Details</th></tr></thead>
+    <tbody>
+    <% entries.forEach(function (e) { %>
+      <tr class="event-<%= e.event %>">
+        <td><%= e.id %></td>
+        <td class="nowrap"><%= formatDate(e.ts) %></td>
+        <td><code><%= e.event %></code></td>
+        <td><%= e.email || '—' %></td>
+        <td><%= e.ip %></td>
+        <td class="details-cell"><%= e.details === '{}' ? '' : e.details %></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

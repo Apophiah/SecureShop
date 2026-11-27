@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sandbox Pay · Secure checkout</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="gateway-body">
+<main class="gateway">
+  <div class="gateway-banner">SANDBOX · TEST MODE · NO REAL MONEY</div>
+  <section class="card">
+    <p class="gateway-brand">◎ SandboxPay</p>
+    <h1>Pay <%= formatMoney(session.amount) %></h1>
+    <p class="muted">to SecureShop · reference <code><%= session.ref %></code></p>
+    <% if (error) { %><div class="alert alert-error" role="alert"><%= error %></div><% } %>
+    <form method="post" action="/sandbox-gateway/pay/<%= session.ref %>" class="form" autocomplete="off">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="card_number">Card number</label>
+      <input id="card_number" name="card_number" inputmode="numeric" maxlength="23" placeholder="4242 4242 4242 4242" required>
+      <div class="row">
+        <div><label for="expiry">Expiry (MM/YY)</label><input id="expiry" name="expiry" maxlength="5" placeholder="12/30" required></div>
+        <div><label for="cvc">CVC</label><input id="cvc" name="cvc" inputmode="numeric" maxlength="4" placeholder="123" required></div>
+      </div>
+      <button type="submit">Pay <%= formatMoney(session.amount) %></button>
+    </form>
+    <div class="help">
+      <p><strong>Test cards</strong> (any future expiry, any CVC):</p>
+      <p><code>4242 4242 4242 4242</code> payment succeeds · <code>4000 0000 0000 0002</code> payment is declined</p>
+      <p>This page simulates an external payment provider. Card details are checked and discarded; they are never stored.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

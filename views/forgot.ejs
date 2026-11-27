@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<section class="card narrow">
+  <h1>Reset your password</h1>
+  <% if (sent) { %>
+    <div class="alert alert-success" role="status">If an account exists for that email, we have sent a reset link. It is valid for 30 minutes.</div>
+    <p class="help">Development mode: the “email” is written to <code>logs/outbox.log</code>.</p>
+  <% } else { %>
+  <form method="post" action="/forgot-password" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="email">Email</label>
+    <input id="email" type="email" name="email" maxlength="254" required autofocus>
+    <button type="submit">Send reset link</button>
+  </form>
+  <% } %>
+  <p class="muted"><a href="/login">Back to log in</a></p>
+</section>
+<%- include('partials/footer') %>

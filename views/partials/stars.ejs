@@ -1,0 +1,1 @@
+<% var full = Math.round((locals.rating || 0) * 2) / 2; %><span class="stars" title="<%= rating ? rating.toFixed(1) + ' out of 5' : 'No reviews yet' %>"><% for (var s = 1; s <= 5; s++) { %><svg class="icon star <%= full >= s ? 'on' : (full >= s - 0.5 ? 'half' : '') %>"><use href="#i-star"/></svg><% } %></span>

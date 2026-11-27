@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · SecureShop</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css?v=2">
+  <script src="/js/theme.js?v=2"></script>
+  <script src="/js/app.js?v=2" defer></script>
+</head>
+<body>
+<%- include('icons') %>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="promo-bar" role="note">
+  <div class="wrap promo-inner">
+    <span class="promo-item"><svg class="icon drive"><use href="#i-truck"/></svg> Free delivery in Kigali on orders over RWF 50,000</span>
+    <span class="promo-item hide-sm"><svg class="icon pulse"><use href="#i-shield"/></svg> Secure checkout · HTTPS · 2FA for staff</span>
+    <span class="promo-item hide-sm"><svg class="icon spin-slow"><use href="#i-refresh"/></svg> 7-day easy returns</span>
+  </div>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <button type="button" class="icon-btn menu-btn" data-toggle-menu aria-label="Open categories" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="/" aria-label="SecureShop home">
+      <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span>
+      <span class="brand-text">Secure<b>Shop</b></span>
+    </a>
+
+    <form method="get" action="/" class="header-search" role="search">
+      <label for="cat-select" class="sr-only">Category</label>
+      <select id="cat-select" name="cat">
+        <option value="">All</option>
+        <% categories.forEach(function (c) { %>
+          <option value="<%= c.slug %>" <%= locals.cat === c.slug ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+      </select>
+      <label for="q" class="sr-only">Search products</label>
+      <input id="q" type="search" name="q" value="<%= locals.q || '' %>" maxlength="100" placeholder="Search phones, laptops, headphones…" autocomplete="off">
+      <button type="submit" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></button>
+    </form>
+
+    <nav class="header-actions" aria-label="Account">
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch dark / light mode">
+        <svg class="icon show-light"><use href="#i-moon"/></svg><svg class="icon show-dark"><use href="#i-sun"/></svg>
+      </button>
+      <% if (!currentUser || currentUser.role === 'customer') { %>
+      <a href="/wishlist" class="action <%= path === '/wishlist' ? 'active' : '' %>" aria-label="Wishlist">
+        <span class="action-icon"><svg class="icon"><use href="#i-heart"/></svg><% if (wishlist.length) { %><span class="count"><%= wishlist.length %></span><% } %></span>
+        <span class="action-label">Wishlist</span>
+      </a>
+      <% } %>
+      <% if (currentUser) { %>
+        <a href="<%= currentUser.role === 'admin' ? '/admin' : '/account' %>" class="action <%= path === '/account' || path.startsWith('/admin') ? 'active' : '' %>">
+          <span class="action-icon"><svg class="icon"><use href="#i-user"/></svg></span>
+          <span class="action-label"><small>Hello, <%= currentUser.name.split(' ')[0] %></small><%= currentUser.role === 'admin' ? 'Admin' : 'Account' %></span>
+        </a>
+        <% if (currentUser.role === 'customer') { %>
+        <a href="/orders" class="action hide-sm <%= path.startsWith('/orders') ? 'active' : '' %>">
+          <span class="action-label"><small>Returns</small>&amp; Orders</span>
+        </a>
+        <% } %>
+        <form method="post" action="/logout" class="inline">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit" class="link-button logout">Log out</button>
+        </form>
+      <% } else { %>
+        <a href="/login" class="action <%= path === '/login' ? 'active' : '' %>">
+          <span class="action-icon"><svg class="icon"><use href="#i-user"/></svg></span>
+          <span class="action-label"><small>Hello, sign in</small>Account</span>
+        </a>
+        <a href="/register" class="button small hide-sm">Sign up</a>
+      <% } %>
+      <% if (currentUser && currentUser.role === 'customer') { %>
+      <a href="/cart" class="action cart-action <%= path === '/cart' ? 'active' : '' %>" aria-label="Cart, <%= cartCount %> items">
+        <span class="action-icon"><svg class="icon"><use href="#i-cart"/></svg><span class="count <%= cartCount ? 'bump' : 'zero' %>"><%= cartCount %></span></span>
+        <span class="action-label">Cart</span>
+      </a>
+      <% } %>
+    </nav>
+  </div>
+
+  <nav class="cat-nav" aria-label="Categories" data-menu>
+    <div class="wrap cat-nav-inner">
+      <a href="/" class="<%= path === '/' && !locals.cat && !locals.filtering ? 'active' : '' %>"><svg class="icon"><use href="#i-grid"/></svg> All</a>
+      <a href="/?deals=1" class="deal-link <%= locals.dealsOnly ? 'active' : '' %>"><svg class="icon flash"><use href="#i-bolt"/></svg> Today's deals</a>
+      <% categories.forEach(function (c) { %>
+        <a href="/?cat=<%= c.slug %>" class="<%= locals.cat === c.slug ? 'active' : '' %>"><svg class="icon"><use href="#i-<%= c.icon %>"/></svg> <%= c.name %></a>
+      <% }) %>
+    </div>
+  </nav>
+</header>
+<main class="wrap main" id="main">
+<% if (flash) { %>
+  <div class="alert alert-<%= flash.type %> toast" role="status" data-autohide><%= flash.text %></div>
+<% } %>

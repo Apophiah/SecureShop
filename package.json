@@ -1,0 +1,37 @@
+{
+  "name": "secureshop",
+  "version": "1.0.0",
+  "description": "SecureShop: a small e-commerce web application built with security in every SDLC phase",
+  "main": "src/server.js",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "seed-catalog": "node scripts/seed-catalog.js",
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "test": "node --test --test-reporter=spec tests/security.test.js",
+    "audit": "npm audit --omit=dev",
+    "verify-audit-log": "node scripts/verify-audit.js",
+    "backup": "node scripts/backup.js",
+    "reset-2fa": "node scripts/reset-2fa.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "better-sqlite3": "13.2.0",
+    "dotenv": "18.0.10",
+    "ejs": "7.0.2",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.5",
+    "express-session": "1.19.0",
+    "helmet": "8.3.0",
+    "multer": "2.5.0",
+    "selfsigned": "5.5.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.2.0": true
+  }
+}

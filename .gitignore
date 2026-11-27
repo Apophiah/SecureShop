@@ -1,0 +1,14 @@
+node_modules/
+.env
+certs/
+data/
+uploads/
+logs/
+*.db
+*.db-*
+backups/
+# Original full-size photos (up to 24 MB each). Resized copies used by the shop are in scripts/catalog-images/.
+pictures/
+# Local editor / assistant settings
+.claude/
+.vscode/

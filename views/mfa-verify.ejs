@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<section class="card narrow">
+  <h1>Two-factor authentication</h1>
+  <% if (error) { %><div class="alert alert-error" role="alert"><%= error %></div><% } %>
+  <p>Open your authenticator app and enter the 6-digit code for SecureShop.</p>
+  <form method="post" action="/login/2fa" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="code">Code</label>
+    <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="40" required autofocus>
+    <button type="submit">Verify</button>
+  </form>
+  <p class="help">Lost your phone? Enter one of your recovery codes (for example <code>ABCDE-FGH23</code>) instead. Each recovery code works once.</p>
+  <p class="muted"><a href="/login">Back to log in</a></p>
+</section>
+<%- include('partials/footer') %>
