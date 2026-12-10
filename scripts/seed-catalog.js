@@ -91,8 +91,8 @@ function seedCatalog(db, uploadDir) {
   db.transaction(() => {
     CATALOGUE.forEach(([name, category, brand, price, oldPrice, stock, image, featured, description, renamedFrom], i) => {
       // Spread "added" dates over the past weeks so only the last few count as new arrivals.
-      const added = now - (CATALOGUE.length - 1 - i) * 2 * 24 * 3600 * 1000;
-      const row = { name, category, brand, price, old_price: oldPrice, stock, featured, description, now: added };
+      const addedAt = now - (CATALOGUE.length - 1 - i) * 2 * 24 * 3600 * 1000;
+      const row = { name, category, brand, price, old_price: oldPrice, stock, featured, description, now: addedAt };
       const existing = byName.get(name) || (renamedFrom && byName.get(renamedFrom));
       if (existing) {
         const keep = !image || sameFile(path.join(uploadDir, existing.image || '-'), path.join(IMAGES, `${image}.jpg`));
