@@ -8,7 +8,7 @@
     "seed-catalog": "node scripts/seed-catalog.js",
     "start": "node src/server.js",
     "dev": "node src/server.js",
-    "test": "node --test --test-reporter=spec tests/security.test.js",
+    "test": "node --test --test-reporter=spec tests/security.test.js tests/demo.test.js",
     "audit": "npm audit --omit=dev",
     "verify-audit-log": "node scripts/verify-audit.js",
     "backup": "node scripts/backup.js",

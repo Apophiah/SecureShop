@@ -24,11 +24,12 @@ function createApp({ config, db, logger }) {
 
   app.set('views', path.join(config.root, 'views'));
   app.set('view engine', 'ejs');
-  app.set('trust proxy', false); // do not trust X-Forwarded-* headers unless behind a configured proxy
+  app.set('trust proxy', config.trustProxy); // off by default: do not trust X-Forwarded-* headers unless behind a configured proxy
   app.locals.formatMoney = (amount) =>
     new Intl.NumberFormat(config.locale, { style: 'currency', currency: config.currency }).format(amount);
   app.locals.formatDate = (ms) => new Date(ms).toLocaleString('en-GB');
   app.locals.currency = config.currency;
+  app.locals.demo = config.demo;
   app.locals.statusLabel = (s) => String(s).replace(/_/g, ' ');
   const { CATEGORIES, categoryName } = require('./catalog');
   app.locals.categories = CATEGORIES;
@@ -126,6 +127,7 @@ function createApp({ config, db, logger }) {
 
   // ---- Public routes --------------------------------------------------------
   app.use(require('./routes/shop')(ctx));
+  if (config.demo) app.use(require('./routes/demo')(ctx)); // replaces login and sign-up in the online demo
   app.use(require('./routes/auth')(ctx));
   app.use(require('./routes/mfa')(ctx)); // admins' second login step (before login is complete)
 

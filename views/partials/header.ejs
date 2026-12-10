@@ -13,6 +13,9 @@
 <%- include('icons') %>
 <a class="skip-link" href="#main">Skip to content</a>
 
+<% if (demo) { %>
+<div class="alert alert-info" role="note"><div class="wrap"><strong>Online demo.</strong> Payments are simulated and data is erased regularly. Do not enter real personal or card details.</div></div>
+<% } %>
 <div class="promo-bar" role="note">
   <div class="wrap promo-inner">
     <span class="promo-item"><svg class="icon drive"><use href="#i-truck"/></svg> Free delivery in Kigali on orders over RWF 50,000</span>

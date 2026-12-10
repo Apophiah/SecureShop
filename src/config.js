@@ -33,6 +33,11 @@ function buildConfig(overrides = {}) {
     tlsKeyPath: env.TLS_KEY_PATH || path.join(ROOT, 'certs', 'key.pem'),
     tlsCertPath: env.TLS_CERT_PATH || path.join(ROOT, 'certs', 'cert.pem'),
 
+    // Public online demo and the proxy in front of it. Off unless src/demo.js
+    // turns them on; there is deliberately no environment variable for them.
+    demo: false,
+    trustProxy: false,
+
     // Storage
     dbPath: env.DB_PATH || path.join(ROOT, 'data', 'secureshop.db'),
     uploadDir: env.UPLOAD_DIR || path.join(ROOT, 'uploads'),

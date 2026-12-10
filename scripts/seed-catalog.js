@@ -56,11 +56,16 @@ const CATALOGUE = [
   ['Nano USB-C Drive 128 GB', 'accessories', 'Voltix', 18000, null, 60, 'nano-drive', 0, 'Tiny plug-and-stay USB-C drive for laptops and phones, 400 MB/s.'],
 ];
 
-function copyImage(file, uploadDir) {
+function copyImage(file, uploadDir, stableNames) {
   const src = path.join(IMAGES, `${file}.jpg`);
   if (!fs.existsSync(src)) return null;
   fs.mkdirSync(uploadDir, { recursive: true });
-  const name = `${crypto.randomBytes(16).toString('hex')}.jpg`; // same naming rule as admin uploads (SR-17)
+  // Same naming rule as admin uploads (SR-17). The online demo needs names that
+  // stay the same when the app restarts; these photos are public, not uploads.
+  const id = stableNames
+    ? crypto.createHash('sha256').update(file).digest('hex').slice(0, 32)
+    : crypto.randomBytes(16).toString('hex');
+  const name = `${id}.jpg`;
   fs.copyFileSync(src, path.join(uploadDir, name));
   return name;
 }
@@ -75,7 +80,7 @@ function sameFile(a, b) {
 }
 
 /** Inserts or updates the demo catalogue. Returns { added, updated }. */
-function seedCatalog(db, uploadDir) {
+function seedCatalog(db, uploadDir, { stableNames = false } = {}) {
   const byName = db.prepare('SELECT id, image FROM products WHERE name = ?');
   const insert = db.prepare(
     `INSERT INTO products (name, description, price, old_price, stock, image, category, brand, featured, active, created_at, updated_at)
@@ -96,10 +101,10 @@ function seedCatalog(db, uploadDir) {
       const existing = byName.get(name) || (renamedFrom && byName.get(renamedFrom));
       if (existing) {
         const keep = !image || sameFile(path.join(uploadDir, existing.image || '-'), path.join(IMAGES, `${image}.jpg`));
-        update.run({ ...row, id: existing.id, image: keep ? null : copyImage(image, uploadDir) });
+        update.run({ ...row, id: existing.id, image: keep ? null : copyImage(image, uploadDir, stableNames) });
         updated++;
       } else {
-        insert.run({ ...row, image: image ? copyImage(image, uploadDir) : null });
+        insert.run({ ...row, image: image ? copyImage(image, uploadDir, stableNames) : null });
         added++;
       }
     });

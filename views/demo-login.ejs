@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<section class="card narrow">
+  <h1>Try the demo</h1>
+  <p>Get a temporary customer account. You do not need an email or a password.</p>
+  <form method="post" action="/demo-login" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button type="submit">Try the demo</button>
+  </form>
+  <p class="help">The account and its orders are deleted automatically. The staff area, sign-up and two-factor login are available when you run the project on your own computer.</p>
+</section>
+<%- include('partials/footer') %>
