@@ -71,13 +71,24 @@ confirmation link is opened and confirmed.
 
 | Command | What it does |
 |---|---|
-| `npm test` | Runs the 55 automated security and functional tests |
+| `npm test` | Runs the 61 automated tests: 55 security and functional tests and 6 for the online demo |
 | `npm run seed-catalog` | Adds or updates the demo catalogue (categories, brands, discounts, product photos) |
 | `npm run audit` | Scans dependencies for known vulnerabilities (SR-18) |
 | `npm run backup` | Makes a consistent backup in `backups/` (SR-21) |
 | `npm run backup -- --verify backups/<file>.db` | Restores a backup into a temporary test location and checks it (SR-21) |
 | `npm run verify-audit-log` | Checks the audit log hash chain for tampering (SR-16) |
 | `npm run reset-2fa -- <admin email>` | Removes an admin's two-factor authentication (lost phone and recovery codes) so they set it up again at next login; audited |
+
+### Online demo (Vercel)
+
+`api/index.js` and `vercel.json` let the shop run on Vercel as a public demo. Import the repository at
+[vercel.com/new](https://vercel.com/new) and deploy it. No settings or environment variables are needed.
+
+- **Try the demo** gives each visitor a separate temporary customer account. Sign-up, password reset and the staff area are
+  not available online; run the project on your own computer to use them.
+- The database is in temporary storage, so accounts, carts and orders are erased when Vercel restarts the app. A visitor may
+  then have to press **Try the demo** again. A real shop needs a hosted database.
+- The demo mode is off in the normal shop. Only `src/demo.js` turns it on.
 
 ### Windows notes
 - If `npm install` fails on `better-sqlite3`, use an LTS version of Node.js. Prebuilt binaries exist
