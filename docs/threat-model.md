@@ -5,7 +5,7 @@
 | SDLC phase | 2. Design |
 | Method | STRIDE per component, on a data-flow diagram |
 | Last updated | 26 November 2026 |
-| Related documents | [security-requirements.md](security-requirements.md), [architecture-decisions.md](architecture-decisions.md), [owasp-top10-mapping.md](owasp-top10-mapping.md) |
+| Related documents | [dread-risk-assessment.md](dread-risk-assessment.md), [security-requirements.md](security-requirements.md), [architecture-decisions.md](architecture-decisions.md), [owasp-top10-mapping.md](owasp-top10-mapping.md) |
 
 This model describes SecureShop **as it is built today**: one Node.js process with SQLite on one
 server, and a sandbox payment gateway simulated inside that process. Where a real deployment would
@@ -111,6 +111,8 @@ sequenceDiagram
 
 Risk is a simple judgement of likelihood × impact for this project, **after** the existing
 controls: **H** high, **M** medium, **L** low. "Status" says whether the control is in place.
+For numeric **DREAD** scores of the main threats, a threat tree and a check of threat coverage in
+requirements, design and testing, see [dread-risk-assessment.md](dread-risk-assessment.md).
 
 STRIDE: **S**poofing, **T**ampering, **R**epudiation, **I**nformation disclosure,
 **D**enial of service, **E**levation of privilege.

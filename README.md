@@ -129,8 +129,9 @@ views/                   EJS templates (auto-escaped output, SR-11)
 public/                  CSS, JS and images only; no inline scripts (CSP)
 scripts/                 setup, backup/restore check, audit verification
 tests/                   automated tests (one or more per security requirement)
-docs/                    security requirements, threat model, OWASP mapping, architecture decisions,
-                         traceability table, incident response, test report, screenshots,
+docs/                    security requirements, threat model, DREAD risk assessment, OWASP mapping,
+                         architecture decisions, traceability table, incident response,
+                         test report, screenshots,
                          PostgreSQL least-privilege script
 ```
 
